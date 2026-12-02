@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartLife | Productivity Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="logo">✦ SmartLife</div>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#tasks" class="nav-link">✓ My Tasks</a>
+            <a href="#goals" class="nav-link">◎ Goals</a>
+            <a href="#notes" class="nav-link">▤ My Notes</a>
+            <a href="#analytics" class="nav-link">▥ Analytics</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button id="themeBtn" class="theme-btn">🌙 Dark Mode</button>
+            <p>SmartLife v1.0</p>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h2 id="welcome">Good Morning!</h2>
+                <p id="todayDate">Manage your day effectively.</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar">S</div>
+                <div>
+                    <strong>My Workspace</strong>
+                    <small>Personal Account</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="section">
+            <div class="section-heading">
+                <div>
+                    <h1>Dashboard Overview</h1>
+                    <p>Track your productivity and stay organized.</p>
+                </div>
+                <button class="primary-btn" onclick="showTaskForm()">
+                    + Add New Task
+                </button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total Tasks</span>
+                    <h2 id="totalTasks">0</h2>
+                    <small>All your tasks</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Completed</span>
+                    <h2 id="completedTasks">0</h2>
+                    <small>Successfully completed</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Pending</span>
+                    <h2 id="pendingTasks">0</h2>
+                    <small>Tasks remaining</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Productivity</span>
+                    <h2 id="productivity">0%</h2>
+                    <small>Completion rate</small>
+                </div>
+            </div>
+
+            <div class="content-grid">
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Recent Tasks</h3>
+                        <a href="#tasks">View All</a>
+                    </div>
+                    <div id="recentTasks" class="task-list"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-heading">
+                        <h3>Productivity</h3>
+                    </div>
+                    <canvas id="productivityChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tasks -->
+        <section id="tasks" class="section">
+            <div class="section-heading">
+                <div>
+                    <h1>My Tasks</h1>
+                    <p>Create and manage your daily activities.</p>
+                </div>
+                <button class="primary-btn" onclick="showTaskForm()">
+                    + Add Task
+                </button>
+            </div>
+
+            <div class="panel">
+
+                <div class="filters">
+                    <input type="search" id="searchTask"
+                        placeholder="Search your tasks...">
+
+                    <select id="filterStatus">
+                        <option value="all">All Tasks</option>
+                        <option value="pending">Pending</option>
+                        <option value="completed">Completed</option>
+                    </select>
+
+                    <select id="filterPriority">
+                        <option value="all">All Priorities</option>
+                        <option value="High">High</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Low">Low</option>
+                    </select>
+                </div>
+
+                <div id="taskList" class="task-list"></div>
+            </div>
+        </section>
+
+        <!-- Goals -->
+        <section id="goals" class="section">
+            <div class="section-heading">
+                <div>
+                    <h1>My Goals</h1>
+                    <p>Set goals and track your daily progress.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <form id="goalForm" class="inline-form">
+                    <input type="text" id="goalInput"
+                        placeholder="Enter a new goal..." required>
+                    <button class="primary-btn">Add Goal</button>
+                </form>
+                <div id="goalList" class="goal-list"></div>
+            </div>
+        </section>
+
+        <!-- Notes -->
+        <section id="notes" class="section">
+            <div class="section-heading">
+                <div>
+                    <h1>My Notes</h1>
+                    <p>Write down your ideas and important information.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <form id="noteForm">
+                    <input type="text" id="noteTitle"
+                        placeholder="Note title..." required>
+
+                    <textarea id="noteContent"
+                        placeholder="Write your note here..." required></textarea>
+
+                    <button class="primary-btn">Save Note</button>
+                </form>
+
+                <div id="noteList" class="notes-grid"></div>
+            </div>
+        </section>
+
+        <!-- Analytics -->
+        <section id="analytics" class="section">
+            <div class="section-heading">
+                <div>
+                    <h1>Analytics</h1>
+                    <p>Understand your productivity performance.</p>
+                </div>
+            </div>
+
+            <div class="panel analytics-panel">
+                <h3>Task Completion Overview</h3>
+                <canvas id="analyticsChart"></canvas>
+                <div id="analyticsSummary"></div>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 SmartLife. Built with HTML, CSS & JavaScript.</p>
+        </footer>
+
+    </main>
+</div>
+
+<!-- Task Modal -->
+<div class="modal" id="taskModal">
+    <div class="modal-content">
+        <div class="modal-heading">
+            <h2 id="modalTitle">Add New Task</h2>
+            <button class="close-btn" onclick="closeTaskForm()">✕</button>
+        </div>
+
+        <form id="taskForm">
+            <input type="hidden" id="taskId">
+
+            <label>Task Title</label>
+            <input type="text" id="taskTitle"
+                placeholder="Enter task title" required>
+
+            <label>Description</label>
+            <textarea id="taskDescription"
+                placeholder="Enter description"></textarea>
+
+            <label>Priority</label>
+            <select id="taskPriority">
+                <option value="High">High</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="Low">Low</option>
+            </select>
+
+            <label>Due Date</label>
+            <input type="date" id="taskDate">
+
+            <button type="submit" class="primary-btn full-btn">
+                Save Task
+            </button>
+        </form>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
